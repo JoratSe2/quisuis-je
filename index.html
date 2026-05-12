@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Jeu Brûlant / Chaud / Froid</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .game {
+      background: white;
+      padding: 20px 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      text-align: center;
+      width: 360px;
+    }
+
+    input, button {
+      width: 100%;
+      padding: 10px;
+      margin-top: 10px;
+      font-size: 16px;
+    }
+
+    .result {
+      margin-top: 15px;
+      font-size: 18px;
+      font-weight: bold;
+    }
+
+    .info {
+      margin-top: 10px;
+      font-size: 14px;
+    }
+
+    ul {
+      margin-top: 10px;
+      text-align: left;
+      max-height: 120px;
+      overflow-y: auto;
+      padding-left: 20px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="game">
+    <h1>Brûlant · Chaud · Froid</h1>
+    <p>Devine un nombre entre 0 et 100</p>
+
+    <input type="number" id="guess" min="0" max="100" placeholder="Ton nombre">
+    <button onclick="checkGuess()">Valider</button>
+    <button onclick="resetGame()">Rejouer</button>
+
+    <div class="result" id="result"></div>
+    <div class="info" id="tries">Essais : 0</div>
+
+    <ul id="history"></ul>
+  </div>
+
+  <script>
+    let secret;
+    let tries;
+
+    function startGame() {
+      secret = Math.floor(Math.random() * 101);
+      tries = 0;
+      document.getElementById("result").textContent = "";
+      document.getElementById("tries").textContent = "Essais : 0";
+      document.getElementById("history").innerHTML = "";
+      document.getElementById("guess").value = "";
+    }
+
+    function checkGuess() {
+      const value = Number(document.getElementById("guess").value);
+      const diff = Math.abs(secret - value);
+
+      if (value < 0 || value > 100) {
+        document.getElementById("result").textContent =
+          "Entre un nombre valide entre 0 et 100.";
+        return;
+      }
+
+      tries++;
+      document.getElementById("tries").textContent = "Essais : " + tries;
+
+      let message;
+      if (diff === 0) message = "🏆 Gagné !";
+      else if (diff === 1) message = "🔥 Brûlant";
+      else if (diff <= 9) message = "🔥 Chaud";
+      else message = "❄️ Froid";
+
+      document.getElementById("result").textContent = message;
+
+      const li = document.createElement("li");
+      li.textContent = value + " → " + message;
+      document.getElementById("history").prepend(li);
+    }
+
+    function resetGame() {
+      startGame();
+    }
+
+    startGame();
+  </script>
+</body>
+</html>
